@@ -372,7 +372,8 @@ main().catch((error) => {
   const message = error instanceof SafeError ? error.message : 'unexpected worker error';
   process.stderr.write(`job-1 worker stopped safely at ${stage}: ${message}\n`);
   try {
-    emitEncrypted({ status: 'failed', stage, error: message, audit });
+    const diagnostic = error instanceof Error ? { name: error.name, message: error.message, stack: error.stack } : String(error);
+    emitEncrypted({ status: 'failed', stage, error: message, diagnostic, audit });
   } catch {
     process.stderr.write('encrypted diagnostics were unavailable\n');
   }
