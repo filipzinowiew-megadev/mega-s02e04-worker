@@ -1,0 +1,25 @@
+name: MEGA S02E04 remote worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mega-s02e04-job1
+  cancel-in-progress: false
+
+jobs:
+  incident-lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out worker
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Run incident lookup
+        env:
+          JOB_MCP_URL: ${{ secrets.JOB_MCP_URL }}
+          OUTPUT_KEY: ${{ secrets.OUTPUT_KEY }}
+        run: node worker.mjs
