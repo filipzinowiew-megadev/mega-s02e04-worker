@@ -18,7 +18,8 @@ class SafeError extends Error {
 }
 
 function maskJson(value, key = '') {
-  if (/(step|receipt|ticket|token|session.?id|authorization|secret)/i.test(key)) {
+  if (/(step|receipt|ticket|token|session.?id|authorization|secret)/i.test(key)
+    && (typeof value === 'string' || typeof value === 'number')) {
     return '[TOKEN REDACTED]';
   }
   if (Array.isArray(value)) return value.map((item) => maskJson(item));
@@ -242,6 +243,7 @@ function makeSearchArgs(tool) {
   const props = schemaOf(tool).properties ?? {};
   if (!('scope' in props)) throw new SafeError('search schema has no scope argument');
   const args = { scope: 'ops/live' };
+  if ('query' in props) args.query = 'tram-3';
   return args;
 }
 
