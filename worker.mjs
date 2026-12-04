@@ -69,6 +69,7 @@ async function postRpc(method, params, { notification = false } = {}) {
   let response;
   let responseText = '';
   let parsed;
+  let returnedSession;
   try {
     response = await fetch(endpoint, {
       method: 'POST',
@@ -77,7 +78,7 @@ async function postRpc(method, params, { notification = false } = {}) {
       signal: AbortSignal.timeout(30_000),
     });
     responseText = await response.text();
-    const returnedSession = response.headers.get('mcp-session-id');
+    returnedSession = response.headers.get('mcp-session-id');
     if (returnedSession) sessionId = returnedSession;
     const contentType = response.headers.get('content-type') ?? '';
     if (responseText) {
